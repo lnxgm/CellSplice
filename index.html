@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellSplice // Siber Planlama & Akýþkan Baðlantý Haritasý</title>
+    <style>
+        /* Linux & Cyberpunk Karanlýk Mod Altyapýsý */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0f19;
+            color: #00ff9d;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff3333;
+            text-shadow: 0 0 12px rgba(255, 51, 51, 0.6);
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        p {
+            color: #8ab4f8;
+            font-size: 14px;
+        }
+
+        .btn-operasyon {
+            background-color: #161f38;
+            color: #ff3333;
+            border: 2px solid #ff3333;
+            padding: 12px 26px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .btn-operasyon:hover {
+            background-color: #ff3333;
+            color: #fff;
+            box-shadow: 0 0 25px rgba(255, 51, 51, 0.6);
+        }
+
+        /* --- CELLSPLICE SLIME / GOOEY EFEKTÝ --- */
+        .slime-konteyner {
+            filter: url('#slime-filtresi'); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        #harita-alani {
+            width: 95vw;
+            min-height: 600px;
+            background-color: #05070c;
+            border: 1px dashed #334155;
+            position: relative;
+            margin-bottom: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        /* Hücre Düðümleri ve Linux Akýcý Giriþ Animasyonu */
+        .dugum {
+            border: 2px solid;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            background-color: #0b0f19;
+            font-weight: bold;
+            outline: none;
+            word-wrap: break-word;
+            animation: linuxPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Ana Merkez Hücre */
+        .ana-proje {
+            width: 160px;
+            height: 160px;
+            border-color: #ff3333;
+            color: #ff3333;
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.3);
+            font-size: 15px;
+        }
+
+        #yardimci-konteyner {
+            display: flex;
+            gap: 130px; 
+            margin-top: 60px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Ayrýþan Alt Hücreler */
+        .yardimci-proje {
+            width: 115px;
+            height: 115px;
+            border-color: #ffb703;
+            color: #ffb703;
+            box-shadow: 0 0 10px rgba(255, 183, 3, 0.3);
+            font-size: 13px;
+            animation: linuxPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.5) calc(var(--delay) * 0.12s) both;
+        }
+
+        /* 20 Hücreli Görev Gridi */
+        #kare-konteyner {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 60px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .adim-kutusu {
+            background-color: #111827;
+            border: 1px solid #00ff9d;
+            color: #00ff9d;
+            padding: 12px;
+            min-height: 120px;
+            font-size: 12px;
+            font-family: inherit;
+            resize: none;
+            box-shadow: 0 0 5px rgba(0, 255, 157, 0.1);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: kareGiris 0.4s ease-out calc(var(--kare-delay) * 0.03s) forwards;
+        }
+
+        .adim-kutusu:focus {
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.5);
+            background-color: #061712;
+            border-color: #fff;
+        }
+
+        /* --- ANIMASYONLAR --- */
+        @keyframes linuxPop {
+            0% {
+                transform: scale(0) translateY(-50px);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes kareGiris {
+            0% {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .gizli {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="display:none;">
+        <defs>
+            <filter id="slime-filtresi">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+                <feBlend in="SourceGraphic" in2="goo" />
+            </filter>
+        </defs>
+    </svg>
+
+    <header>
+        <h1>[ CELLSPLICE // SÝBER OPERASYON MERKEZÝ ]</h1>
+        <p>Mullvad Modeli Sýfýr Kayýt — Veriler Tamamen Tarayýcýnýzda Ayrýþýr</p>
+    </header>
+
+    <button class="btn-operasyon" onclick="haritayiBaslat()">YENÝ HÜCRE BÖLÜNMESÝ BAÞLAT</button>
+
+    <div id="harita-alani">
+        
+        <div class="slime-konteyner">
+            
+            <div id="anaNode" class="dugum ana-proje gizli" contenteditable="true" onclick="anaDugumTikla(event)">
+                ANA HEDEF / OPERASYON BAÞLIÐI
+            </div>
+
+            <div id="yardimci-konteyner" class="gizli">
+                <div class="dugum yardimci-proje" style="--delay: 1" contenteditable="true" onclick="yardimciDugumTikla(event)">HÜCRE SÖMÜRGESÝ 1</div>
+                <div class="dugum yardimci-proje" style="--delay: 2" contenteditable="true" onclick="yardimciDugumTikla(event)">HÜCRE SÖMÜRGESÝ 2</div>
+                <div class="dugum yardimci-proje" style="--delay: 3" contenteditable="true" onclick="yardimciDugumTikla(event)">HÜCRE SÖMÜRGESÝ 3</div>
+            </div>
+
+        </div>
+
+        <div id="kare-konteyner" class="gizli"></div>
+
+    </div>
+
+    <script>
+        function haritayiBaslat() {
+            const anaNode = document.getElementById('anaNode');
+            const yardimciKonteyner = document.getElementById('yardimci-konteyner');
+            const kareKonteyner = document.getElementById('kare-konteyner');
+
+            anaNode.classList.remove('gizli');
+            anaNode.innerText = "ANA HEDEF / OPERASYON BAÞLIÐI";
+            
+            yardimciKonteyner.classList.add('gizli');
+            kareKonteyner.classList.add('gizli');
+            kareKonteyner.innerHTML = "";
+        }
+
+        function anaDugumTikla(event) {
+            const yardimciKonteyner = document.getElementById('yardimci-konteyner');
+            yardimciKonteyner.classList.remove('gizli');
+        }
+
+        function yardimciDugumTikla(event) {
+            const kareKonteyner = document.getElementById('kare-konteyner');
+            kareKonteyner.innerHTML = ""; 
+            kareKonteyner.classList.remove('gizli');
+
+            for (let i = 1; i <= 20; i++) {
+                const kutu = document.createElement('textarea');
+                kutu.className = 'adim-kutusu';
+                kutu.style.setProperty('--kare-delay', i);
+                kutu.placeholder = `Görev Hücresi ${i}: Operasyon adýmlarýný detaylandýrýn...`;
+                kareKonteyner.appendChild(kutu);
+            }
+        }
+    </script>
+
+</body>
+</html>
